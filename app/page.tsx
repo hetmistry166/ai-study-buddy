@@ -2,6 +2,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link"; 
 import {
   BookOpen,
   Brain,
@@ -75,19 +76,20 @@ export default function Home() {
             </div>
 
             {[
-              [MessageCircle, "AI Chat"],
-              [FileText, "My Documents"],
-              [Brain, "AI Quizzes"],
-              [Layers, "Flashcards"],
-            ].map(([Icon, label]: any) => (
-              <div
-                key={label}
-                className="flex cursor-pointer items-center gap-3 rounded-xl px-4 py-3 text-gray-400 transition hover:bg-white/5 hover:text-white"
-              >
-                <Icon size={19} />
-                <span className="text-sm">{label}</span>
-              </div>
-            ))}
+  [MessageCircle, "AI Chat", "/chat"],
+  [FileText, "My Documents", "/upload"],
+  [Brain, "AI Quizzes", "/quiz"],
+  [Layers, "Flashcards", "/flashcards"],
+].map(([Icon, label, href]: any) => (
+  <Link
+    href={href}
+    key={label}
+    className="flex items-center gap-3 rounded-xl px-4 py-3 text-gray-400 transition hover:bg-white/5 hover:text-white"
+  >
+    <Icon size={19} />
+    <span className="text-sm">{label}</span>
+  </Link>
+))}
           </nav>
 
           <div className="mt-auto space-y-3">
@@ -154,11 +156,15 @@ export default function Home() {
                   Turn your notes into knowledge. Chat with AI, create quizzes,
                   and make every study session count.
                 </p>
+                <Link
+  href="/chat"
+  className="mt-7 flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#17132c] transition hover:bg-violet-100"
+>
+  Start Learning
+  <ArrowRight size={17} />
+</Link>
 
-                <button className="mt-7 flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#17132c] transition hover:bg-violet-100">
-                  Start Learning
-                  <ArrowRight size={17} />
-                </button>
+              
               </div>
 
               <div className="absolute -right-10 -top-16 h-72 w-72 rounded-full bg-violet-500/20 blur-3xl" />
@@ -205,15 +211,16 @@ export default function Home() {
 
               <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                 {[
-                  [MessageCircle, "Chat with AI", "Ask anything and understand difficult topics.", "from-violet-500 to-purple-600"],
-                  [FileText, "Upload Notes", "Turn your study documents into knowledge.", "from-blue-500 to-cyan-600"],
-                  [Brain, "Generate Quiz", "Test your knowledge with AI questions.", "from-pink-500 to-rose-600"],
-                ].map(([Icon, title, description, gradient]: any) => (
-                  <motion.button
-                    whileHover={{ y: -5 }}
-                    key={title}
-                    className="group rounded-2xl border border-white/10 bg-[#11111b] p-5 text-left transition hover:border-violet-400/40"
-                  >
+  [MessageCircle, "Chat with AI", "Ask anything and understand difficult topics.", "from-violet-500 to-purple-600", "/chat"],
+  [FileText, "Upload Notes", "Turn your study documents into knowledge.", "from-blue-500 to-cyan-600", "/upload"],
+  [Brain, "Generate Quiz", "Test your knowledge with AI questions.", "from-pink-500 to-rose-600", "/quiz"],
+  [Layers, "Create Flashcards", "Turn your PDF notes into interactive flashcards.", "from-purple-500 to-pink-600", "/flashcards"],
+].map(([Icon, title, description, gradient, href]: any) => (
+                  <motion.div whileHover={{ y: -5 }} key={title}>
+  <Link
+    href={href}
+    className="group block rounded-2xl border border-white/10 bg-[#11111b] p-5 text-left transition hover:border-violet-400/40"
+  >
                     <div className={`mb-5 inline-flex rounded-xl bg-linear-to-br ${gradient} p-3`}>
                       <Icon size={23} />
                     </div>
@@ -224,8 +231,9 @@ export default function Home() {
                     <div className="mt-5 flex items-center gap-2 text-sm text-violet-300">
                       Get Started <ArrowRight size={15} />
                     </div>
-                  </motion.button>
-                ))}
+                   </Link>
+</motion.div>
+))}
               </div>
             </div>
 
