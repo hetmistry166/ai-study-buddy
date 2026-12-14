@@ -163,6 +163,13 @@ export default function Home() {
 <button className="rounded-xl border border-white/10 p-2.5 text-gray-400 hover:bg-white/5">
   <Bell size={19} />
 </button>
+<Link
+  href="/profile"
+  title="My Profile"
+  className="rounded-xl border border-white/10 px-3 py-2.5 text-sm text-gray-300 transition hover:bg-purple-500/10 hover:text-purple-400"
+>
+  My Profile
+</Link>
 
 <button
   onClick={handleLogout}

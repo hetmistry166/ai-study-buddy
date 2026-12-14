@@ -38,7 +38,9 @@ export async function proxy(request: NextRequest) {
     "/upload",
     "/quiz",
     "/flashcards",
+    "/profile",
   ];
+
 
   const isProtected = protectedPaths.includes(request.nextUrl.pathname);
 
