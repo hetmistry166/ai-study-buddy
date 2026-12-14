@@ -3,6 +3,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link"; 
+
 import {
   BookOpen,
   Brain,
@@ -20,7 +21,10 @@ import {
   Flame,
   Target,
   GraduationCap,
+  LogOut,
 } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+
 
 const activities = [
   {
@@ -50,6 +54,12 @@ const activities = [
 ];
 
 export default function Home() {
+  const handleLogout = async () => {
+    const supabase = createClient();
+    await supabase.auth.signOut();
+    window.location.href = "/login";
+  };
+
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#070711] text-white selection:bg-violet-500/30">
   <div className="pointer-events-none fixed -left-40 top-20 h-96 w-96 rounded-full bg-violet-600/10 blur-[120px]" />
@@ -149,12 +159,23 @@ export default function Home() {
               <button className="rounded-xl border border-white/10 p-2.5 text-gray-400 hover:bg-white/5">
                 <Search size={19} />
               </button>
-              <button className="rounded-xl border border-white/10 p-2.5 text-gray-400 hover:bg-white/5">
-                <Bell size={19} />
-              </button>
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-br from-violet-500 to-blue-500 font-bold">
-                S
-              </div>
+            
+<button className="rounded-xl border border-white/10 p-2.5 text-gray-400 hover:bg-white/5">
+  <Bell size={19} />
+</button>
+
+<button
+  onClick={handleLogout}
+  title="Logout"
+  className="rounded-xl border border-white/10 p-2.5 text-gray-400 transition hover:bg-red-500/10 hover:text-red-400"
+>
+  <LogOut size={19} />
+</button>
+
+<div className="flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-br from-violet-500 to-blue-500 font-bold">
+  S
+</div>
+
             </div>
           </header>
 
